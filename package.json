@@ -1,0 +1,14 @@
+{
+  "name": "hc360-workforce-core",
+  "version": "0.1.0-dev",
+  "private": true,
+  "description": "Dependency-free workforce directory and headcount utilities.",
+  "type": "module",
+  "exports": "./src/index.js",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node examples/demo.js",
+    "check": "node --check src/index.js && node --check examples/demo.js"
+  }
+}

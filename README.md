@@ -1,31 +1,52 @@
 # HC 360 — People & Workforce OS
 
-HC 360 is a modular workforce management and HR automation project focused on connecting employee lifecycle management with operational workflows in complex, multi-site organizations.
+HC 360 is a public-development initiative exploring reusable workforce-management building blocks for multi-site organizations. This independent repository does not contain any employer's private HRMS implementation or real employee data.
 
-## Project status
+## Current status
 
-This public repository is the starting point for the project's planned public development. It currently contains documentation only; source code, releases, and adoption metrics are not yet available here.
+**Early development preview (0.1.0-dev).** The first working module is a dependency-free JavaScript employee directory and headcount toolkit. No package-registry release or external adoption figures are currently claimed. The project is public for review; a reuse license is pending selection.
 
-## Goals
+## Quick start
 
-- Simplify employee records, recruitment, onboarding and workforce deployment.
-- Support flexible organizational structures, attendance and operational reporting.
-- Build secure, role-based access and auditable workflows.
-- Provide a modular architecture suitable for integration with other systems.
-- Use synthetic data for examples and demonstrations.
+Requires Node.js 22 or newer. No runtime dependencies or external services are required.
 
-## Proposed roadmap
+```sh
+git clone https://github.com/AymanASRSHR/hc360-oss.git
+cd hc360-oss
+npm test
+npm run demo
+```
 
-- [ ] Define the public project scope and licensing.
-- [ ] Publish architecture and contribution documentation.
-- [ ] Implement a standalone employee directory demonstration.
-- [ ] Add automated tests, security checks and CI workflows.
-- [ ] Publish versioned releases and public usage documentation.
+## API
 
-## Contributing
+| Export | Purpose |
+|---|---|
+| `createDirectory(records)` | Validate, deduplicate, project and freeze workforce records. |
+| `listEmployees(directory, filters)` | Filter records by explicit entity scope, search, department or status. |
+| `summarizeHeadcount(directory, filters)` | Count scoped records by status and department. |
 
-Feedback and feature proposals are welcome through GitHub Issues. Please do not submit confidential employer information, real employee records, credentials, or proprietary code.
+```js
+import { createDirectory, summarizeHeadcount } from './src/index.js';
+const directory = createDirectory([
+  { id: 'DEMO-1', displayName: 'Sample Employee', entityId: 'demo', department: 'Operations', position: 'Coordinator', status: 'active' }
+]);
+console.log(summarizeHeadcount(directory, { authorizedEntityIds: ['demo'] }));
+```
+
+Entity IDs must be derived from a trusted server-side identity context. The toolkit is not a production authorization service and does not authenticate users, persist records or integrate with payroll.
+
+## Public development roadmap
+
+- [x] Establish separate public repository.
+- [x] Implement independently developed directory and headcount toolkit with synthetic demo.
+- [x] Include automated unit tests.
+- [ ] Select an approved open-source license.
+- [ ] Publish a tagged version and package-registry release after licensing.
+- [ ] Add API adapters and additional privacy-preserving workforce metrics.
+- [ ] Develop a community through genuine external contributions and feedback.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
 
 ## License
 
-A license has not yet been selected. Source-code contributions and releases will be published only after licensing and disclosure review.
+A reuse license has not been selected. No permission to reuse or distribute this code beyond applicable platform terms is implied by this public preview.
